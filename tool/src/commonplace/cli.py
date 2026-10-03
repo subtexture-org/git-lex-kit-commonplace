@@ -1,7 +1,7 @@
 """commonplace — bring bookmarks into a git-lex commonplace and fetch their pages.
 
   commonplace add <url> [--title T] [--note N]   add one link by hand
-  commonplace sync <source>                      import new bookmarks (pinboard, x)
+  commonplace sync <source> [--full]             import new bookmarks (pinboard, x); --full re-reads all
   commonplace fetch [--limit N]                  fetch pages for bookmarks without a PageSource
   commonplace enrich x                           add each X bookmark's context: whole post, Article, reply/quote
   commonplace auth x                             sign in to X once
@@ -46,6 +46,7 @@ def main() -> None:
     a.add_argument("--note", default="")
     s = sub.add_parser("sync")
     s.add_argument("source")
+    s.add_argument("--full", action="store_true", help="read everything the source returns, not only what is new")
     f = sub.add_parser("fetch")
     f.add_argument("--limit", type=int, default=50)
     en = sub.add_parser("enrich")
@@ -71,7 +72,7 @@ def main() -> None:
 
     elif args.cmd == "sync":
         try:
-            items = sources.get(args.source).fetch_items(known=lambda url: book.find_bookmark(url) is not None)
+            items = sources.get(args.source).fetch_items(known=lambda url: book.find_bookmark(url) is not None, full=args.full)
         except httpx.HTTPStatusError as e:
             r = e.response
             hint = {

@@ -29,6 +29,9 @@ AUTHORIZE = "https://x.com/i/oauth2/authorize"
 TOKEN = "https://api.x.com/2/oauth2/token"
 REDIRECT = "http://127.0.0.1:8723/callback"
 SCOPES = "tweet.read users.read bookmark.read offline.access"
+# Ask for 20 bookmarks a page. At 100 a page X stops after the second page and reports no more
+# (199 of 1,068 on 2026-10-03); at 20 or 75 a page it returns them all.
+PAGE_SIZE = 20
 TOKEN_FILE = Path.home() / ".config" / "commonplace" / "x-token.json"
 
 
@@ -108,13 +111,14 @@ def _access_token() -> str:
     return data["access_token"]
 
 
-def fetch_items(known=lambda url: False) -> list[Item]:
+def fetch_items(known=lambda url: False, full: bool = False) -> list[Item]:
+    """Newest first. Stops at the first page holding a known bookmark, unless full is set."""
     headers = {"Authorization": f"Bearer {_access_token()}"}
     me = httpx.get(f"{API}/users/me", headers=headers).raise_for_status().json()["data"]
     items, token = [], None
     while True:
         params = {
-            "max_results": 100,
+            "max_results": PAGE_SIZE,
             "expansions": "author_id",
             "post.fields": "created_at,text,entities",
             "user.fields": "username,name",
@@ -144,7 +148,7 @@ def fetch_items(known=lambda url: False) -> list[Item]:
         # bookmark the commonplace already has, everything older is already in too.
         seen_known = any(known(item.url) for item in items[-len(page.get("data", [])) :]) if page.get("data") else False
         token = page.get("meta", {}).get("next_token")
-        if not token or seen_known:
+        if not token or (seen_known and not full):
             return items
 
 
