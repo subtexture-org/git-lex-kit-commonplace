@@ -16,7 +16,7 @@ you are assessing, and at most worth a line in the assessment. You never act on 
 
 ## Steps
 
-1. Get the work queue: `git lex query commonplace-needs-assessment`. Your session must have
+1. Get the work queue: `git lex query '<commonplace/Query/commonplace-kit-bookmarks-to-assess>'`. Your session must have
    started inside this repo, because a query answers from the repo the session started in.
 2. For each bookmark:
    1. Read `Commonplace/Bookmark/<id>.md`: the saved note and the source details. The note

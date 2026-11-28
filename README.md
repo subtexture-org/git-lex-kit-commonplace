@@ -90,8 +90,9 @@ Three skills:
 - `commonplace-base-research`: research one bookmark deeply, on request only.
 - `commonplace-base-connect`: the weekly pass that writes Insights.
 
-Four stored queries: `commonplace-needs-fetch`, `commonplace-needs-assessment`,
-`commonplace-worth-reading` and `commonplace-subjects`. Run them with `git lex query <name>` from
+Four saved queries in `Commonplace/Query/`: `commonplace-kit-bookmarks-to-fetch`,
+`commonplace-kit-bookmarks-to-assess`, `commonplace-kit-bookmarks-worth-reading` and
+`commonplace-kit-subjects-by-mentions`. Run one with `git lex query '<commonplace/Query/<name>>'` from
 a session that **started inside the commonplace**, because a query answers from the repo the
 session started in.
 

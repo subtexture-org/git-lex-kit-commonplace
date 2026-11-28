@@ -10,9 +10,9 @@ new assessments have landed.
 
 ## Steps
 
-1. Read what is there: `git lex query commonplace-subjects` for the subjects the reading
+1. Read what is there: `git lex query '<commonplace/Query/commonplace-kit-subjects-by-mentions>'` for the subjects the reading
    circles most, every existing Insight, and the Bookmarks assessed since the last pass
-   (`git lex query recent` helps).
+   (`git log --since=<the last pass> -- Commonplace/Bookmark` helps).
 2. Look for:
    - **themes**: several bookmarks circling one subject or one question;
    - **tensions**: two bookmarks that disagree, and what the disagreement is really about;

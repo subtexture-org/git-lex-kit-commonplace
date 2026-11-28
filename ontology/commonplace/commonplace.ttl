@@ -46,7 +46,10 @@
 <https://repolex.ai/ontology/commonplace> a owl:Ontology ;
     rdfs:label "Commonplace Kit Ontology" ;
     rdfs:comment "A commonplace book that keeps itself: saved links, their page text, assessments, subjects and insights." ;
-    owl:versionInfo "0.2.0" .
+    owl:versionInfo "0.3.0" .
+
+# v0.3.0 (2026-11-28): commonplace:Query, a saved query the kit delivers in
+#   Commonplace/Query/. The four queries move there from .lex/query/.
 
 # v0.2.0 (2026-09-28, goodlux-ruled, drafted by selkie): RENAMED bookmark → commonplace,
 #   and the model reshaped after Rob's review of v0.1.0.
@@ -256,6 +259,17 @@ commonplace:insightId a owl:DatatypeProperty ;
     rdfs:comment "Unique identifier for this insight — same as the filename." ;
     rdfs:domain commonplace:Insight ;
     rdfs:range xsd:string .
+
+# -----------------------------------------------------------------------------
+# Query — a saved query, delivered by the kit in Commonplace/Query/
+# -----------------------------------------------------------------------------
+
+commonplace:Query a owl:Class ;
+    rdfs:subClassOf git-lex:Query , git-lex:Thing ;
+    git-lex:foldered true ;
+    git-lex:authoringGuidance "Set service to the service that runs the query (git-lex, pan, ravel, horae, punctum, or syrinx for federated SERVICE queries); put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query in Commonplace/Query/<id>.md." .
 
 # -----------------------------------------------------------------------------
 # Cardinality
