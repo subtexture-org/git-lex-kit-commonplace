@@ -19,11 +19,11 @@ What `commonplace fetch` will pick up next. Run it as `git lex query '<commonpla
 ```sparql
 SELECT ?bookmark ?url
 WHERE {
-  ?bookmark a <https://repolex.ai/ontology/commonplace/Bookmark> ;
-            <https://repolex.ai/ontology/commonplace/url> ?url .
+  ?bookmark a <https://subtexture.org/ontology/commonplace/Bookmark> ;
+            <https://subtexture.org/ontology/commonplace/url> ?url .
   FILTER NOT EXISTS {
-    ?page a <https://repolex.ai/ontology/commonplace/PageSource> ;
-          <https://repolex.ai/ontology/git-lex/relatedToId> ?bookmark .
+    ?page a <https://subtexture.org/ontology/commonplace/PageSource> ;
+          <https://subtexture.org/ontology/git-lex/relatedToId> ?bookmark .
   }
 }
 ORDER BY ?bookmark
