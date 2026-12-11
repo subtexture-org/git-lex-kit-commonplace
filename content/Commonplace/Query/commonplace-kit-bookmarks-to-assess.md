@@ -19,9 +19,9 @@ The work queue for the `commonplace-base-assess` skill: status new, or no status
 ```sparql
 SELECT ?bookmark ?url
 WHERE {
-  ?bookmark a <https://repolex.ai/ontology/commonplace/Bookmark> ;
-            <https://repolex.ai/ontology/commonplace/url> ?url .
-  OPTIONAL { ?bookmark <https://repolex.ai/ontology/commonplace/bookmarkStatus> ?status }
+  ?bookmark a <https://subtexture.org/ontology/commonplace/Bookmark> ;
+            <https://subtexture.org/ontology/commonplace/url> ?url .
+  OPTIONAL { ?bookmark <https://subtexture.org/ontology/commonplace/bookmarkStatus> ?status }
   FILTER (!BOUND(?status) || ?status = "new")
 }
 ORDER BY ?bookmark
