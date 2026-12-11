@@ -9,7 +9,7 @@ import trafilatura
 # An X bookmark already carries the post text in its Bookmark body.
 SKIP_HOSTS = {"x.com", "twitter.com", "mobile.twitter.com"}
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; commonplace; +https://github.com/repolex-ai/git-lex-kit-commonplace)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; commonplace; +https://github.com/subtexture-org/git-lex-kit-commonplace)"}
 
 
 def is_post(url: str) -> bool:

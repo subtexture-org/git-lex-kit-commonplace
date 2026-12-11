@@ -48,7 +48,7 @@ git lex init --kit commonplace
 It lives in this repo under `tool/`. Install it once:
 
 ```sh
-uv tool install "git+https://github.com/repolex-ai/git-lex-kit-commonplace#subdirectory=tool"
+uv tool install "git+https://github.com/subtexture-org/git-lex-kit-commonplace#subdirectory=tool"
 ```
 
 Then, inside a commonplace:
